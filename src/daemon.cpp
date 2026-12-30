@@ -14,20 +14,20 @@ using namespace Qt::StringLiterals;
 int main(int argc, char *argv[])
 {
     if (geteuid() == 0) {
-        fputs("vitro-networkd doesn't run as root.\n", stderr);
+        fputs("waldrich-networkd doesn't run as root.\n", stderr);
         return 1;
     }
     umask(0077);
     QCoreApplication app(argc, argv);
-    app.setApplicationName(u"vitro-networkd"_s);
+    app.setApplicationName(u"waldrich-networkd"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-network_en.qm"_s)) // "1 device", "2 devices"
+    if (plurals.load(u":/i18n/waldrich-network_en.qm"_s)) // "1 device", "2 devices"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-network"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-network"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
     QCommandLineParser parser;
-    parser.setApplicationDescription(u"Tells when a new device is in your network, for Vitro Network. It sends nothing to the network."_s);
+    parser.setApplicationDescription(u"Tells when a new device is in your network, for Waldrich Network. It sends nothing to the network."_s);
     parser.addHelpOption();
     parser.addVersionOption();
     parser.process(app);

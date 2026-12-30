@@ -1,11 +1,11 @@
 [Unit]
-Description=Vitro Network: tells when a new device is in your network
+Description=Waldrich Network: tells when a new device is in your network
 
 [Service]
 Type=dbus
 BusName=@APP_ID@
 # without a network to watch it ends by itself
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-networkd
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-networkd
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=yes

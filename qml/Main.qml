@@ -14,7 +14,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: (pages.find(p => p.id === page)?.name ?? "") + " — Vitro Network"
+    title: (pages.find(p => p.id === page)?.name ?? "") + " — Network"
     width: 1080
     height: 740
     minimumWidth: 380
@@ -47,7 +47,7 @@ Window {
     Connections {
         target: window.desk
         function onSaid(word) {
-            window.toast(({ names: qsTr("The DNS server doesn't answer."), book: qsTr("The list of devices can't be written. Look at ~/.local/share/vitro-network."), service: qsTr("The service that watches the network doesn't start."), unsure: qsTr("This network has no router that answers, so it can't be recognized later. Nothing was kept.") })[word] ?? word, "error");
+            window.toast(({ names: qsTr("The DNS server doesn't answer."), book: qsTr("The list of devices can't be written. Look at ~/.local/share/waldrich-network."), service: qsTr("The service that watches the network doesn't start."), unsure: qsTr("This network has no router that answers, so it can't be recognized later. Nothing was kept.") })[word] ?? word, "error");
         }
     }
     Eye { id: eye; window: window }

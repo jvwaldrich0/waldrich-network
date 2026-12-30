@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Network
+# Waldrich Network
 
 **See which programs use your network, which doors are open, and who else is there. For KDE Plasma 6, in dark and light glass.**
 
@@ -65,7 +65,7 @@ Twenty pings to the router and twenty to `1.1.1.1`, and five questions to your D
 - **Reading packets**: [Wireshark](https://www.wireshark.org) does it far better, and it needs rights that this app doesn't want to have.
 - **Blocking programs or ports** is the job of a firewall.
 - **Wi-Fi, VPN and addresses** stay in the settings of Plasma.
-- **Processor, memory and disks** are in [Vitro Monitor](https://github.com/jvwaldrich0/vitro-monitor).
+- **Processor, memory and disks** are in [Waldrich Monitor](https://github.com/jvwaldrich0/waldrich-monitor).
 - Countries and owners of addresses, warnings when a program uses much, lists as a file, and scans of other networks. [Sniffnet](https://sniffnet.net) and [Angry IP Scanner](https://angryip.org) have them.
 - A history of days or months. The totals count from when the window opened, and each connection has its own since it began.
 
@@ -86,17 +86,17 @@ You need Qt 6.9 or later, KWindowSystem 6, KConfig 6, systemd, CMake and a C++20
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem kconfig
-git clone https://github.com/jvwaldrich0/vitro-network
-cd vitro-network
+git clone https://github.com/jvwaldrich0/waldrich-network
+cd waldrich-network
 ./install.sh
 ```
 
 It installs for your user only, in `~/.local`. `./install.sh --remove` takes it out and leaves the list of your devices.
 
 ```sh
-vitro-network                    # the window
-vitro-network --page devices     # or traffic, ports, quality
-systemctl --user status vitro-network.service
+waldrich-network                    # the window
+waldrich-network --page devices     # or traffic, ports, quality
+systemctl --user status waldrich-network.service
 ```
 
 [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) shows the speed on the pill and can open this window. It isn't needed.

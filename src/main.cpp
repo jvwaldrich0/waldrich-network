@@ -34,7 +34,7 @@ public:
 class Door : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroNetwork.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Network.Window")
 
 public:
     using QObject::QObject;
@@ -49,21 +49,21 @@ Q_SIGNALS:
 int main(int argc, char *argv[])
 {
     if (geteuid() == 0) {
-        fputs("Vitro Network doesn't run as root, and doesn't need to.\n", stderr);
+        fputs("Waldrich Network doesn't run as root, and doesn't need to.\n", stderr);
         return 1;
     }
     QGuiApplication app(argc, argv);
-    app.setOrganizationName(u"vitro-network"_s);
-    app.setApplicationName(u"vitro-network"_s);
+    app.setOrganizationName(u"waldrich-network"_s);
+    app.setApplicationName(u"waldrich-network"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Network"_s);
+    app.setApplicationDisplayName(u"Network"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-network_en.qm"_s)) // "1 connection", "2 connections"
+    if (plurals.load(u":/i18n/waldrich-network_en.qm"_s)) // "1 connection", "2 connections"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-network"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-network"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -86,7 +86,7 @@ int main(int argc, char *argv[])
     engine.addImageProvider(u"icon"_s, new Icons);
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"desk"_s, QVariant::fromValue(&desk)}});
-    engine.loadFromModule("VitroNetwork", "Main");
+    engine.loadFromModule("WaldrichNetwork", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     const auto come = [&](const QString &page) { QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come", QVariant(page)); };

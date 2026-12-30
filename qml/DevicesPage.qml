@@ -77,7 +77,7 @@ Item {
         }
         PillButton { visible: !page.wide && page.may; primary: !page.looking; enabled: page.looking || page.desk.work === ""; glyph: page.looking ? "stop-circle" : "search"; text: page.looking ? qsTr("Stop") : qsTr("Look for devices"); onClicked: page.looking ? page.desk.stop() : page.start() }
         Meter { visible: page.looking; width: parent.width; part: page.desk.progress }
-        Words { visible: page.desk.broken; color: Theme.danger; text: qsTr("The list of your networks can't be read, so nothing is kept: ~/.local/share/vitro-network/networks.json") }
+        Words { visible: page.desk.broken; color: Theme.danger; text: qsTr("The list of your networks can't be read, so nothing is kept: ~/.local/share/waldrich-network/networks.json") }
         Rectangle { visible: page.here?.mine === true; width: parent.width; height: 1; color: Theme.line }
         Line {
             visible: page.here?.mine === true

@@ -99,7 +99,7 @@ waldrich-network --page devices     # or traffic, ports, quality
 systemctl --user status waldrich-network.service
 ```
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) shows the speed on the pill and can open this window. It isn't needed.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows the speed on the pill and can open this window. It isn't needed.
 
 ## Keyboard
 

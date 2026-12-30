@@ -5,7 +5,7 @@
 # usage: install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
-prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=io.github.jvwaldrich0.VitroNetwork
+prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Network
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
 bus=$data/dbus-1/services; units=$data/systemd/user
 
@@ -16,11 +16,11 @@ refresh() { # the menu and the icons, where these tools exist
 
 case ${1:-} in
 --remove)
-    systemctl --user disable --now vitro-network.service 2> /dev/null || true
-    rm -f "$prefix/bin/vitro-network" "$prefix/bin/vitro-networkd" "$desktop" "$icon" "$bus/$id.Window.service" "$units/vitro-network.service"
+    systemctl --user disable --now waldrich-network.service 2> /dev/null || true
+    rm -f "$prefix/bin/waldrich-network" "$prefix/bin/waldrich-networkd" "$desktop" "$icon" "$bus/$id.Window.service" "$units/waldrich-network.service"
     systemctl --user daemon-reload 2> /dev/null || true
     refresh
-    echo "Removed. The list of your networks and devices stays in $data/vitro-network."
+    echo "Removed. The list of your networks and devices stays in $data/waldrich-network."
     exit ;;
 "") ;;
 *)
@@ -29,15 +29,15 @@ case ${1:-} in
 esac
 
 cmake -S "$here" -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" > /dev/null
-cmake --build "$build" -j"${JOBS:-$(nproc)}" --target vitro-network vitro-networkd > /dev/null
+cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-network waldrich-networkd > /dev/null
 # install replaces the file instead of writing into it, so an open window goes on
-install -Dm755 -t "$prefix/bin" "$build/vitro-network" "$build/vitro-networkd"
+install -Dm755 -t "$prefix/bin" "$build/waldrich-network" "$build/waldrich-networkd"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 -t "$bus" "$build/$id.Window.service"
-install -Dm644 -t "$units" "$build/vitro-network.service"
+install -Dm644 -t "$units" "$build/waldrich-network.service"
 install -Dm644 "$here/data/icon.svg" "$icon"
 refresh
 if systemctl --user daemon-reload 2> /dev/null; then
-    systemctl --user try-restart vitro-network.service || true # only when you turned it on before
+    systemctl --user try-restart waldrich-network.service || true # only when you turned it on before
 fi
-echo "Installed. It is in the applications menu as Vitro Network. It asks nothing of your network before you press a button there."
+echo "Installed. It is in the applications menu as Network. It asks nothing of your network before you press a button there."

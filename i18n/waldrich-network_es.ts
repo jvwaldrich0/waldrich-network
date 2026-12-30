@@ -194,7 +194,7 @@ Los teléfonos esconden su dirección real y la cambian de vez en cuando. De ell
     </message>
     <message>
         <location filename="../qml/DevicesPage.qml" line="76"/>
-        <source>The list of your networks can&apos;t be read, so nothing is kept: ~/.local/share/vitro-network/networks.json</source>
+        <source>The list of your networks can&apos;t be read, so nothing is kept: ~/.local/share/waldrich-network/networks.json</source>
         <translation>La lista de tus redes no se puede leer, así que no se guarda nada: </translation>
     </message>
     <message>
@@ -401,7 +401,7 @@ Los teléfonos esconden su dirección real y la cambian de vez en cuando. De ell
     </message>
     <message>
         <location filename="../qml/Main.qml" line="50"/>
-        <source>The list of devices can&apos;t be written. Look at ~/.local/share/vitro-network.</source>
+        <source>The list of devices can&apos;t be written. Look at ~/.local/share/waldrich-network.</source>
         <translation>La lista de dispositivos no se puede guardar. Mira </translation>
     </message>
     <message>

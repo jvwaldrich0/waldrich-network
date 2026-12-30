@@ -445,5 +445,5 @@ void Desk::setWatch(bool on)
         if (any)
             Q_EMIT said(u"service"_s);
     });
-    run->start(u"systemctl"_s, {u"--user"_s, any ? u"enable"_s : u"disable"_s, u"--now"_s, u"vitro-network.service"_s});
+    run->start(u"systemctl"_s, {u"--user"_s, any ? u"enable"_s : u"disable"_s, u"--now"_s, u"waldrich-network.service"_s});
 }

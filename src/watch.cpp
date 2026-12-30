@@ -225,7 +225,7 @@ void Watch::notify()
     auto call = QDBusMessage::createMethodCall(Bell, BellPath, Bell, u"Notify"_s);
     const QString look = tr("Look");
     const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}, {u"category"_s, u"network"_s}};
-    call << u"Vitro Network"_s << 0u << QStringLiteral(APP_ID) << title(int(waiting.size())) << lines.join(u'\n').toHtmlEscaped() << QStringList{u"default"_s, look, u"look"_s, look} << hints << -1;
+    call << u"Network"_s << 0u << QStringLiteral(APP_ID) << title(int(waiting.size())) << lines.join(u'\n').toHtmlEscaped() << QStringList{u"default"_s, look, u"look"_s, look} << hints << -1;
     auto *reply = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 10000), this);
     connect(reply, &QDBusPendingCallWatcher::finished, this, [this, reply] {
         const QDBusPendingReply<uint> number = *reply;

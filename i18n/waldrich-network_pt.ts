@@ -194,7 +194,7 @@ Celulares escondem o endereço real e o trocam de vez em quando. Deles, o aviso 
     </message>
     <message>
         <location filename="../qml/DevicesPage.qml" line="76"/>
-        <source>The list of your networks can&apos;t be read, so nothing is kept: ~/.local/share/vitro-network/networks.json</source>
+        <source>The list of your networks can&apos;t be read, so nothing is kept: ~/.local/share/waldrich-network/networks.json</source>
         <translation>A lista das suas redes não pode ser lida, então nada é guardado: </translation>
     </message>
     <message>
@@ -401,7 +401,7 @@ Celulares escondem o endereço real e o trocam de vez em quando. Deles, o aviso 
     </message>
     <message>
         <location filename="../qml/Main.qml" line="50"/>
-        <source>The list of devices can&apos;t be written. Look at ~/.local/share/vitro-network.</source>
+        <source>The list of devices can&apos;t be written. Look at ~/.local/share/waldrich-network.</source>
         <translation>A lista de aparelhos não pode ser gravada. Veja </translation>
     </message>
     <message>

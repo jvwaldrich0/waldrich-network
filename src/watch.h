@@ -18,7 +18,7 @@ class QSocketNotifier;
 class Watch : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroNetwork")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Network")
 
 public:
     struct Pace { // milliseconds; only a test is in more of a hurry

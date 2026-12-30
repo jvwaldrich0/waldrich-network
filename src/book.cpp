@@ -54,7 +54,7 @@ Book::Network *Book::find(const QString &key)
 
 bool Book::watched() const { return std::ranges::any_of(networks, &Network::watch); }
 
-QString Book::path() { return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/vitro-network/networks.json"_s; }
+QString Book::path() { return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/waldrich-network/networks.json"_s; }
 
 Book Book::read()
 {

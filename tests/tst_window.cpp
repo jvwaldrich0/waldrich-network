@@ -34,7 +34,7 @@ struct Glass { // the window, and somebody in front of it
     Glass()
     {
         engine->setInitialProperties({{u"desk"_s, QVariant::fromValue(desk.get())}});
-        engine->loadFromModule("VitroNetwork", "Main");
+        engine->loadFromModule("WaldrichNetwork", "Main");
         window = qobject_cast<QQuickWindow *>(engine->rootObjects().value(0));
         if (!window || !QTest::qWaitForWindowExposed(window))
             qFatal("no window");
@@ -123,7 +123,7 @@ QByteArray told() // to systemctl
 class Service : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroNetwork")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Network")
 
 public:
     int seen = 0;
@@ -274,10 +274,10 @@ private Q_SLOTS:
         QCOMPARE(told(), QByteArray());
         QVERIFY(g.click(u"Tell me"_s));
         QTRY_VERIFY(Book::read().watched());
-        QTRY_COMPARE(told(), "--user enable --now vitro-network.service\n"_ba);
+        QTRY_COMPARE(told(), "--user enable --now waldrich-network.service\n"_ba);
         QVERIFY(g.click(u"Tell me when a new device appears"_s));
         QTRY_VERIFY(!Book::read().watched());
-        QTRY_VERIFY(told().endsWith("--user disable --now vitro-network.service\n"));
+        QTRY_VERIFY(told().endsWith("--user disable --now waldrich-network.service\n"));
 
         QVERIFY(g.click(u"Forget this network…"_s));
         QVERIFY(g.click(u"Forget it"_s));

@@ -27,12 +27,12 @@ Page {
         Row {
             width: parent.width
             spacing: 14
-            Rectangle { width: 48; height: 48; radius: 16; color: Qt.alpha(page.tint(page.q.trouble ? 2 : page.worst), 0.2); Glyph { anchors.centerIn: parent; size: 25; name: page.q.trouble || page.worst === 2 ? "error" : page.worst === 1 ? "warning" : page.worst === 0 ? "check-circle" : "speed"; color: page.tint(page.q.trouble ? 2 : page.worst) } }
+            Rectangle { width: Theme.px(48); height: width; radius: 16; color: Qt.alpha(page.tint(page.q.trouble ? 2 : page.worst), 0.2); Glyph { anchors.centerIn: parent; size: Theme.px(25); name: page.q.trouble || page.worst === 2 ? "error" : page.worst === 1 ? "warning" : page.worst === 0 ? "check-circle" : "speed"; color: page.tint(page.q.trouble ? 2 : page.worst) } }
             Column {
-                width: parent.width - 62
+                width: parent.width - 14 - Theme.px(48)
                 spacing: 4
-                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: page.verdict; color: Theme.text; font { pixelSize: 18; weight: Font.DemiBold } }
-                Words { font.pixelSize: 13; text: page.advice }
+                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: page.verdict; color: Theme.text; font { pixelSize: Theme.px(18); weight: Font.DemiBold } }
+                Words { font.pixelSize: Theme.px(13); text: page.advice }
             }
         }
         Meter { visible: page.busy; width: parent.width; part: page.desk.progress }
@@ -50,17 +50,17 @@ Page {
         property int grade: -1
         Item {
             width: parent.width
-            height: 26
-            Glyph { anchors.verticalCenter: parent.verticalCenter; size: 18; name: way.glyph; color: page.tint(way.grade) }
-            Text { anchors { left: parent.left; leftMargin: 28; right: big.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: way.p.ip ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
-            Text { id: big; textFormat: Text.PlainText; anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: way.p.came ? Say.ms(way.p.middle) : qsTr("no answer"); color: Theme.text; font { pixelSize: 18; weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
+            height: Theme.px(26)
+            Glyph { anchors.verticalCenter: parent.verticalCenter; size: Theme.px(18); name: way.glyph; color: page.tint(way.grade) }
+            Text { anchors { left: parent.left; leftMargin: 10 + Theme.px(18); right: big.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: way.p.ip ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
+            Text { id: big; textFormat: Text.PlainText; anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: way.p.came ? Say.ms(way.p.middle) : qsTr("no answer"); color: Theme.text; font { pixelSize: Theme.px(18); weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
         }
         Words { visible: !!way.p.sent; text: qsTr("%1 of %2 came back").arg(way.p.came).arg(way.p.sent) + (way.p.came < way.p.sent ? "  ·  " + qsTr("%1% lost").arg(Say.number(page.lost(way.p))) : "") + (way.p.came ? "\n" + qsTr("from %1 to %2, changing by %3 on average").arg(Say.ms(way.p.least)).arg(Say.ms(way.p.most)).arg(Say.ms(way.p.jitter)) : "") }
     }
     Grid {
         visible: page.done
         width: parent.width
-        columns: width > 560 ? 2 : 1
+        columns: width > Theme.px(560) ? 2 : 1
         spacing: 12
         readonly property real one: (width - (columns - 1) * 12) / columns
         Way { visible: !!page.q.gateway?.sent; width: parent.one; title: qsTr("To the router"); glyph: "lan"; p: page.q.gateway ?? ({}); grade: page.near }
@@ -70,10 +70,10 @@ Page {
             title: qsTr("Finding names (DNS)")
             Item {
                 width: parent.width
-                height: 26
-                Glyph { anchors.verticalCenter: parent.verticalCenter; size: 18; name: "dns"; color: page.tint(page.names) }
-                Text { x: 28; anchors.verticalCenter: parent.verticalCenter; text: page.q.server || qsTr("no DNS server is set"); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
-                Text { textFormat: Text.PlainText; anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: page.q.answered ? Say.ms(page.q.firstName) : qsTr("no answer"); color: Theme.text; font { pixelSize: 18; weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
+                height: Theme.px(26)
+                Glyph { anchors.verticalCenter: parent.verticalCenter; size: Theme.px(18); name: "dns"; color: page.tint(page.names) }
+                Text { x: 10 + Theme.px(18); anchors.verticalCenter: parent.verticalCenter; text: page.q.server || qsTr("no DNS server is set"); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
+                Text { textFormat: Text.PlainText; anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: page.q.answered ? Say.ms(page.q.firstName) : qsTr("no answer"); color: Theme.text; font { pixelSize: Theme.px(18); weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
             }
             Words { visible: page.q.asked > 0; text: qsTr("%1 of %2 questions were answered").arg(page.q.answered).arg(page.q.asked) + (page.q.answered > 1 ? "\n" + qsTr("the first took %1, the middle one %2").arg(Say.ms(page.q.firstName)).arg(Say.ms(page.q.name)) : "") + (page.q.local ? "\n" + qsTr("It is a program of this computer that remembers answers and asks others.") : "") }
         }

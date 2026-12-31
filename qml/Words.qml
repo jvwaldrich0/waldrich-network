@@ -8,5 +8,5 @@ Text {
     lineHeight: 1.12
     textFormat: Text.PlainText
     color: Theme.dim
-    font.pixelSize: 12
+    font.pixelSize: Theme.px(12)
 }

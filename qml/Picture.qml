@@ -6,7 +6,7 @@ Item {
     id: picture
     property string icon
     property string glyph: "settings"
-    property real size: 22
+    property real size: Theme.px(22)
     implicitWidth: size
     implicitHeight: size
     Image {

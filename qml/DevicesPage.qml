@@ -11,7 +11,7 @@ Item {
     readonly property bool looking: desk.work === "devices"
     readonly property bool may: here !== null && here.refused === ""
     property string opened // the address of hardware of the open one
-    readonly property bool wide: width > 560
+    readonly property bool wide: width > Theme.px(560)
     function come() {
         desk.readNetworks();
         desk.seen();
@@ -57,18 +57,18 @@ Item {
         Item {
             visible: page.here !== null
             width: parent.width
-            height: Math.max(42, words.height)
-            Rectangle { width: 42; height: 42; radius: 14; color: Qt.alpha(Theme.accent, 0.2); Glyph { anchors.centerIn: parent; size: 22; name: page.here?.wifi ? "wifi" : page.here?.hardware === false ? "dns" : "lan"; color: Theme.accent } }
+            height: Math.max(Theme.px(42), words.height)
+            Rectangle { width: Theme.px(42); height: width; radius: 14; color: Qt.alpha(Theme.accent, 0.2); Glyph { anchors.centerIn: parent; size: Theme.px(22); name: page.here?.wifi ? "wifi" : page.here?.hardware === false ? "dns" : "lan"; color: Theme.accent } }
             Column {
                 id: words
-                x: 56
-                width: parent.width - 56 - (page.wide ? action.width + 12 : 0)
+                x: 14 + Theme.px(42)
+                width: parent.width - x - (page.wide ? action.width + 12 : 0)
                 spacing: 3
                 Row {
                     width: parent.width
                     spacing: 8
-                    Text { width: Math.min(implicitWidth, parent.width - (other.visible ? other.width + 8 : 0)); elide: Text.ElideRight; text: page.here?.name ?? ""; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 16; weight: Font.DemiBold } }
-                    Chip { id: other; visible: page.desk.networks.length > 1; implicitHeight: 22; enabled: page.desk.work === ""; text: qsTr("Another…"); onClicked: page.choose(mapToItem(null, 0, height + 4)) }
+                    Text { width: Math.min(implicitWidth, parent.width - (other.visible ? other.width + 8 : 0)); elide: Text.ElideRight; text: page.here?.name ?? ""; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(16); weight: Font.DemiBold } }
+                    Chip { id: other; visible: page.desk.networks.length > 1; implicitHeight: Theme.px(22); enabled: page.desk.work === ""; text: qsTr("Another…"); onClicked: page.choose(mapToItem(null, 0, height + 4)) }
                 }
                 Words { text: !page.here ? "" : [page.here.interface, page.here.range, page.here.gateway ? qsTr("router %1").arg(page.here.gateway) : ""].filter(t => t).join("  ·  ") }
                 Words { visible: text !== ""; color: page.here?.refused ? Theme.warning : Theme.dim; text: !page.here ? "" : page.here.refused ? page.refusals[page.here.refused] : page.here.cut ? qsTr("The network is big: only the %1 addresses around yours are asked.").arg(page.here.count) : "" }
@@ -90,11 +90,11 @@ Item {
             visible: page.desk.known && page.here === null
             width: parent.width
             spacing: 12
-            Glyph { size: 24; name: "lan"; color: Theme.dim }
+            Glyph { size: Theme.px(24); name: "lan"; color: Theme.dim }
             Column {
-                width: parent.width - 36
+                width: parent.width - 12 - Theme.px(24)
                 spacing: 6
-                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: page.desk.networks.length ? qsTr("No cable or Wi-Fi is connected") : qsTr("This computer isn't in a network"); color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold } }
+                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: page.desk.networks.length ? qsTr("No cable or Wi-Fi is connected") : qsTr("This computer isn't in a network"); color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
                 Chip { visible: page.desk.networks.length > 0; text: qsTr("Choose another network…"); onClicked: page.choose(mapToItem(null, 0, height + 4)) }
             }
         }
@@ -122,7 +122,7 @@ Item {
         spacing: 2
         bottomMargin: 10
         Keys.onReturnPressed: { const it = page.desk.devices.at(currentIndex); if (it.key && !it.self) page.opened = page.opened === it.mac ? "" : it.mac; }
-        Keys.onMenuPressed: if (currentItem) page.menu(page.desk.devices.at(currentIndex), currentItem.mapToItem(null, 60, 36))
+        Keys.onMenuPressed: if (currentItem) page.menu(page.desk.devices.at(currentIndex), currentItem.mapToItem(null, 60, Theme.px(36)))
         Keys.onEscapePressed: page.opened = ""
         delegate: Rectangle {
             id: row
@@ -131,7 +131,7 @@ Item {
             readonly property bool on: item.mac !== "" && page.opened === item.mac
             readonly property var ports: page.desk.ports[item.mac]
             width: list.width
-            height: 48 + (more.item ? more.item.height + 10 : 0)
+            height: Theme.px(48) + (more.item ? more.item.height + 10 : 0)
             Behavior on height { NumberAnimation { duration: Theme.quick; easing.type: Easing.OutCubic } }
             radius: 13
             clip: true
@@ -144,7 +144,7 @@ Item {
             MouseArea {
                 id: area
                 width: parent.width
-                height: 48
+                height: Theme.px(48)
                 hoverEnabled: true
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onClicked: mouse => {
@@ -158,34 +158,34 @@ Item {
             }
             Item {
                 width: parent.width
-                height: 48
+                height: Theme.px(48)
                 opacity: row.item.now ? 1 : 0.55
-                Glyph { id: mark; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 20; name: row.item.self ? "laptop-mac" : row.item.router ? "lan" : row.item.shuffled ? "smartphone" : "devices"; color: row.item.router || row.item.self ? Theme.accent : Theme.dim }
+                Glyph { id: mark; x: 12; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(20); name: row.item.self ? "laptop-mac" : row.item.router ? "lan" : row.item.shuffled ? "smartphone" : "devices"; color: row.item.router || row.item.self ? Theme.accent : Theme.dim }
                 Column {
                     anchors { left: mark.right; leftMargin: 12; right: facts.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
                     spacing: 1
                     Row {
                         width: parent.width
                         spacing: 7
-                        Text { width: Math.min(implicitWidth, parent.width - (fresh.visible ? fresh.width + 7 : 0)); elide: Text.ElideRight; text: Say.device(row.item); textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 13; weight: Font.Medium } }
-                        Rectangle { id: fresh; visible: row.item.new === true; anchors.verticalCenter: parent.verticalCenter; width: tag.width + 12; height: 16; radius: 8; color: Theme.accent; Text { id: tag; textFormat: Text.PlainText; anchors.centerIn: parent; text: qsTr("New"); color: "#ffffff"; font { pixelSize: 10; weight: Font.DemiBold } } }
+                        Text { width: Math.min(implicitWidth, parent.width - (fresh.visible ? fresh.width + 7 : 0)); elide: Text.ElideRight; text: Say.device(row.item); textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.Medium } }
+                        Rectangle { id: fresh; visible: row.item.new === true; anchors.verticalCenter: parent.verticalCenter; width: tag.width + 12; height: Theme.px(16); radius: height / 2; color: Theme.accent; Text { id: tag; textFormat: Text.PlainText; anchors.centerIn: parent; text: qsTr("New"); color: Theme.accentText; font { pixelSize: Theme.px(10); weight: Font.DemiBold } } }
                     }
-                    Text { visible: text !== ""; width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11; text: [row.item.self && row.item.given === "" ? row.item.host : row.item.router && (row.item.given || row.item.host) ? qsTr("Router") : "", row.item.given && row.item.host ? row.item.host : "", row.item.maker && Say.device(row.item) !== row.item.maker ? row.item.maker : "", row.item.shuffled && (row.item.given || row.item.host) ? qsTr("hidden address") : ""].filter(t => t).join("  ·  ") }
+                    Text { visible: text !== ""; width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11); text: [row.item.self && row.item.given === "" ? row.item.host : row.item.router && (row.item.given || row.item.host) ? qsTr("Router") : "", row.item.given && row.item.host ? row.item.host : "", row.item.maker && Say.device(row.item) !== row.item.maker ? row.item.maker : "", row.item.shuffled && (row.item.given || row.item.host) ? qsTr("hidden address") : ""].filter(t => t).join("  ·  ") }
                 }
                 Column {
                     id: facts
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     spacing: 1
-                    Text { anchors.right: parent.right; text: row.item.ip; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 12; features: ({ "tnum": 1 }) } }
-                    Text { textFormat: Text.PlainText; visible: text !== ""; anchors.right: parent.right; text: row.item.self ? "" : !row.item.now ? qsTr("seen %1").arg(page.desk.when(row.item.last)) : row.item.delay >= 0 ? Say.ms(row.item.delay) : qsTr("doesn't answer a ping"); color: Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+                    Text { anchors.right: parent.right; text: row.item.ip; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(12); features: ({ "tnum": 1 }) } }
+                    Text { textFormat: Text.PlainText; visible: text !== ""; anchors.right: parent.right; text: row.item.self ? "" : !row.item.now ? qsTr("seen %1").arg(page.desk.when(row.item.last)) : row.item.delay >= 0 ? Say.ms(row.item.delay) : qsTr("doesn't answer a ping"); color: Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
                 }
             }
             Loader {
                 id: more
                 active: row.on
-                x: 44
-                y: 48
-                width: parent.width - 56
+                x: 24 + Theme.px(20)
+                y: Theme.px(48)
+                width: parent.width - x - 12
                 sourceComponent: Column {
                     width: more.width
                     spacing: 6
@@ -195,8 +195,8 @@ Item {
                         visible: value !== ""
                         width: parent.width
                         spacing: 10
-                        Text { textFormat: Text.PlainText; width: Math.min(130, parent.width * 0.4); elide: Text.ElideRight; text: parent.name; color: Theme.dim; font.pixelSize: 12 }
-                        Text { width: parent.width - x; wrapMode: Text.Wrap; text: parent.value; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 12; features: ({ "tnum": 1 }) } }
+                        Text { textFormat: Text.PlainText; width: Math.min(Theme.px(130), parent.width * 0.4); elide: Text.ElideRight; text: parent.name; color: Theme.dim; font.pixelSize: Theme.px(12) }
+                        Text { width: parent.width - x; wrapMode: Text.Wrap; text: parent.value; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(12); features: ({ "tnum": 1 }) } }
                     }
                     Fact { name: qsTr("Calls itself"); value: row.item.host }
                     Fact { name: qsTr("Maker"); value: row.item.maker || (row.item.shuffled ? qsTr("not told: the address was made up by the device") : qsTr("not in the list")) }
@@ -221,9 +221,9 @@ Item {
         visible: list.count === 0 && !page.looking && page.may
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.max(list.y + 30, parent.height * 0.45)
-        width: Math.min(340, parent.width - 30)
+        width: Math.min(Theme.px(340), parent.width - 30)
         spacing: 12
-        Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: 42; name: "devices"; color: Theme.faint }
-        Words { horizontalAlignment: Text.AlignHCenter; font.pixelSize: 13; text: page.desk.found.at === undefined ? qsTr("Nothing was asked yet. The network is only looked through when you press the button.") : qsTr("No other device answered.") }
+        Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: Theme.px(42); name: "devices"; color: Theme.faint }
+        Words { horizontalAlignment: Text.AlignHCenter; font.pixelSize: Theme.px(13); text: page.desk.found.at === undefined ? qsTr("Nothing was asked yet. The network is only looked through when you press the button.") : qsTr("No other device answered.") }
     }
 }

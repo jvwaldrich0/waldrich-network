@@ -18,6 +18,6 @@ Rectangle {
         y: 14
         width: parent.width - 32
         spacing: 10
-        Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: card.title; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold } }
+        Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: card.title; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
     }
 }

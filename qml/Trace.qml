@@ -12,7 +12,7 @@ Item {
     property alias other: graph.other
     property var say: v => Say.rate(v)
     property int interval: 1 // seconds between two numbers
-    implicitHeight: 54
+    implicitHeight: Theme.px(54)
     Graph {
         id: graph
         anchors.fill: parent
@@ -31,7 +31,7 @@ Item {
         y: -height - 2
         z: 5
         width: words.implicitWidth + 16
-        height: 22
+        height: Theme.px(22)
         radius: 8
         color: Theme.dark ? "#0b0b0d" : "#2c2c30"
         border.color: Qt.rgba(1, 1, 1, 0.12)
@@ -41,7 +41,7 @@ Item {
             anchors.centerIn: parent
             text: !parent.visible ? "" : trace.say(parent.value) + (parent.other !== undefined && !isNaN(parent.other) ? "  ·  " + trace.say(parent.other) : "") + "  ·  " + (graph.pointed ? qsTr("%1 ago").arg(Say.age(graph.pointed * trace.interval)) : qsTr("now"))
             color: "#f5f5f7"
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
             font.features: ({ "tnum": 1 })
         }
     }

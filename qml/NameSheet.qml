@@ -9,7 +9,7 @@ Sheet {
     subtitle: [device.host, device.maker, device.ip].filter(t => t).join("  ·  ")
     glyph: "edit"
     first: box.input
-    cardWidth: 420
+    cardWidth: Theme.px(420)
     light: true
     function begin(item) { device = item; box.text = item.given || item.host || ""; open = true; }
     function save() { app.desk.rename(device.mac, box.text); open = false; app.rest(); }

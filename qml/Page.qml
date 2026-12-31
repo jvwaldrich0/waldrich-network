@@ -5,7 +5,7 @@ import QtQuick
 Flickable {
     id: page
     default property alias content: column.data
-    property int widest: 720
+    property int widest: Theme.px(720)
     contentHeight: column.height + 24
     clip: true
     boundsBehavior: Flickable.StopAtBounds
